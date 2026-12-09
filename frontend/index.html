@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kubernetes Three-Tier Demo</title>
+  <style>
+    body { font: 16px system-ui, sans-serif; max-width: 720px; margin: 4rem auto; padding: 0 1rem; }
+    main { border: 1px solid #ddd; border-radius: 12px; padding: 1.5rem; }
+    button { padding: .7rem 1rem; cursor: pointer; }
+    #result { font-size: 1.2rem; margin-top: 1rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Kubernetes Three-Tier App</h1>
+    <p>Frontend → Backend API → PostgreSQL</p>
+    <button id="refresh">Refresh visit count</button>
+    <p id="result">Click the button to call the API.</p>
+  </main>
+  <script>
+    async function refresh() {
+      const result = document.getElementById("result");
+      result.textContent = "Loading…";
+      try {
+        const response = await fetch("/api/");
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const data = await response.json();
+        result.textContent = `${data.greeting} Visits recorded: ${data.visits}. Environment: ${data.environment}.`;
+      } catch (error) {
+        result.textContent = `API error: ${error.message}`;
+      }
+    }
+    document.getElementById("refresh").addEventListener("click", refresh);
+    refresh();
+  </script>
+</body>
+</html>

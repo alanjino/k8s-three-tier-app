@@ -1,0 +1,6 @@
+NAME                        READY   STATUS    RESTARTS   AGE
+backend-6dfc79c4f-vgxwt     1/1     Running   0          3h28m
+backend-6dfc79c4f-xdmcw     1/1     Running   0          3h28m
+frontend-7c568fc75-b557q    1/1     Running   0          27h
+frontend-7c568fc75-kkrkt    1/1     Running   0          27h
+postgres-6ddd97fc97-nqmth   1/1     Running   0          27h
